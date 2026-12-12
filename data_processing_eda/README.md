@@ -5,8 +5,7 @@
 
 # Dataset
 
-We are using the [Word-in-Context (WiC) dataset](https://pilehvar.github.io/wic/).
-Which contains 3 folders:
+We are using the [Word-in-Context (WiC) dataset](https://pilehvar.github.io/wic/), which contains 3 folders:
 * dev
 * test
 * train
