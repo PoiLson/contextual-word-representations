@@ -1,5 +1,9 @@
 # The Same Word, Different Meaning: Static vs. Contextual Word Representations
 
+# Notebook
+
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/PoiLson/contextual-word-representations/blob/main/dnn_project.ipynb)
+
 ## **Authors**  
 
 Group Project of: 
@@ -48,27 +52,57 @@ Our primary objective is to investigate word meaning in context, rather than sen
 
 ## Dataset
 
-We plan to use the [Word-in-Context (WiC) dataset](https://pilehvar.github.io/wic/).
+We use the [Word-in-Context (WiC) dataset](https://pilehvar.github.io/wic/), a benchmark for evaluating whether a word expresses the same meaning in different contexts.
 
-The dataset consists of pairs of English sentences containing the same target word. Each pair is labeled
-according to whether the target word has the same meaning in both sentences.
+Each example consists of two English sentences containing the same target word, together with a binary label indicating whether its meaning is preserved across the two contexts:
 
-For example:
+- **T (True):** The target word has the same meaning in both sentences.
+- **F (False):** The target word has different meanings in the two sentences.
 
-`Target word: bank`
-> "She deposited money in the *bank*."
-> 
-> "The *bank* approved her loan."
+For example, consider the target word **bank**:
 
-**->Label: Same meaning**
+**Same meaning (T):**
+> She deposited money in the **bank**.
+>
+> The **bank** approved her loan.
 
-> "She deposited money in the *bank*."
-> 
-> "They were sitting on the river *bank*."
+**Different meaning (F):**
+> She deposited money in the **bank**.
+>
+> They were sitting on the river **bank**.
 
-**->Label: Different meaning**
+*Note: These examples are illustrative and are not taken directly from the WiC dataset.*
 
-```Note: The examples above are illustrative and are not taken directly from the WiC dataset```
+### Dataset Structure
+
+The dataset is organized into three splits:
+
+- `train/` — Used for training models and selecting classification parameters.
+- `dev/` — Used for validation, preliminary evaluation, and model selection.
+- `test/` — Reserved for final evaluation.
+
+Each split contains two text files:
+
+- `{split}.data.txt` — Contains the target word, part of speech, target-word positions, and both sentences.
+- `{split}.gold.txt` — Contains the corresponding ground-truth labels (T or F).
+
+The data and gold files are aligned line by line, meaning that each label corresponds to the example on the same line in the data file.
+
+## Data Processing and Exploratory Data Analysis
+
+We load and preprocess the WiC dataset, verify data integrity, and explore characteristics relevant to the classification task.
+
+The dataset contains **7,466 sentence pairs**, distributed as follows:
+
+| Split | Purpose | Pairs | T | F | Class Balance |
+|---|---|---:|---:|---:|---|
+| `train` | Training | 5,428 | 2,714 | 2,714 | 50% / 50% |
+| `dev` | Validation | 638 | 319 | 319 | 50% / 50% |
+| `test` | Final evaluation | 1,400 | 700 | 700 | 50% / 50% |
+
+Our exploratory analysis examines sentence lengths, part-of-speech distributions, target-word positions, vocabulary overlap, and dataset integrity.
+
+All 7,466 examples passed the implemented integrity checks, and no identical input pairs were found across dataset splits.
 
 ## Proposed Methodology
 
